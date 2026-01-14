@@ -11,7 +11,9 @@ class Cron
 
     public function header(): Header
     {
-        $this->header = new Header($this);
+        if ($this->header === null) {
+            $this->header = new Header($this);
+        }
 
         return $this->header;
     }
