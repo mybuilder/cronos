@@ -65,4 +65,25 @@ EXP;
 
         $this->assertEquals($expected, $this->cron->format());
     }
+
+    /** @test */
+    public function headerShouldReturnSameInstance(): void
+    {
+        $h1 = $this->cron->header();
+        $h2 = $this->cron->header();
+
+        $this->assertSame($h1, $h2);
+    }
+
+    /** @test */
+    public function headerShouldNotLoseStateWhenCalledMultipleTimes(): void
+    {
+        $this->cron->header()->setPath('path')->end();
+        $this->cron->header()->setMailto('test@example.com')->end();
+
+        $output = $this->cron->format();
+
+        $this->assertStringContainsString("PATH=path", $output);
+        $this->assertStringContainsString("MAILTO=test@example.com", $output);
+    }
 }
